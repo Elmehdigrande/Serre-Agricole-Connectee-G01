@@ -1,6 +1,6 @@
 # Serre agricole connectée — G01
 
-Université Ibn Tofail – FSK| Master IoT | 2026–2027  
+Université Ibn Tofail – FSK| Master Mécatronique | 2026–2027  
 Groupe 1 : Zakaria Tahiri et Toumi Elmehdi  
 Encadrant : Pr. Abdelkader Mezouari
 
