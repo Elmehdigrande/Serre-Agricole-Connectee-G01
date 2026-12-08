@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sites": {
+      "serre": {
+        "node1": {
+          ".read": "auth != null",
+          "measures": {
+            ".indexOn": ["ts"],
+            "$id": {
+              ".write": "auth != null && auth.uid === 'YOUR_ESP_USER_AUTH_UID' && !data.exists()",
+              ".validate": "newData.hasChildren(['ts', 'temp', 'hum', 'soil', 'lux']) && newData.child('ts').isNumber() && newData.child('ts').val() >= 0 && newData.child('temp').isNumber() && newData.child('temp').val() >= -40 && newData.child('temp').val() <= 80 && newData.child('hum').isNumber() && newData.child('hum').val() >= 0 && newData.child('hum').val() <= 100 && newData.child('soil').isNumber() && newData.child('soil').val() >= 0 && newData.child('soil').val() <= 100 && newData.child('lux').isNumber() && newData.child('lux').val() >= 0 && newData.child('lux').val() <= 4095"
+            }
+          },
+          "events": {
+            "$id": {
+              ".write": "auth != null && auth.uid === 'YOUR_ESP_USER_AUTH_UID' && !data.exists()",
+              ".validate": "newData.hasChildren(['ts', 'type']) && newData.child('ts').isNumber() && newData.child('type').isString()"
+            }
+          },
+          "state": {
+            ".write": "auth != null && auth.uid === 'YOUR_ESP_USER_AUTH_UID'"
+          },
+          "config": {
+            ".write": "auth != null && auth.uid === 'YOUR_DASHBOARD_USER_AUTH_UID'"
+          }
+        }
+      }
+    }
+  }
+}

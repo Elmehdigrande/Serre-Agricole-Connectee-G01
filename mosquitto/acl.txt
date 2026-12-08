@@ -1,0 +1,15 @@
+user esp32
+topic write iotm/g01/serre/node1/tele/climate
+topic write iotm/g01/serre/node1/state/actuators
+topic write iotm/g01/serre/node1/evt/alarm
+topic write iotm/g01/serre/node1/status/availability
+topic read iotm/g01/serre/node1/cmd/#
+topic read iotm/g01/serre/node1/cfg
+
+user dashboard
+topic read iotm/g01/serre/node1/tele/climate
+topic read iotm/g01/serre/node1/state/actuators
+topic read iotm/g01/serre/node1/evt/alarm
+topic read iotm/g01/serre/node1/status/availability
+topic write iotm/g01/serre/node1/cmd/#
+topic write iotm/g01/serre/node1/cfg

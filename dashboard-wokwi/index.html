@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b20">
+  <meta name="description" content="Smart Greenhouse — plateforme intelligente de surveillance et de contrôle de serre.">
+  <title>Smart Greenhouse | Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" data-nav="dashboard">
+      <span class="brand-mark">✳</span>
+      <span><strong>smart<span>green</span></strong><small>GREENHOUSE SYSTEM</small></span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#dashboard" data-nav="dashboard" class="nav-link active"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+      <a href="#monitoring" data-nav="monitoring" class="nav-link"><span class="nav-icon">⌁</span><span>Monitoring</span></a>
+      <a href="#history" data-nav="history" class="nav-link"><span class="nav-icon">◷</span><span>Historique</span></a>
+      <a href="#control" data-nav="control" class="nav-link"><span class="nav-icon">⌘</span><span>Contrôle</span></a>
+      <a href="#alerts" data-nav="alerts" class="nav-link"><span class="nav-icon">♧</span><span>Alertes</span></a>
+    </nav>
+
+    <div class="workspace-label settings-label">PREFERENCES</div>
+    <nav class="main-nav">
+      <a href="#settings" data-nav="settings" class="nav-link"><span class="nav-icon">⚙</span><span>Paramètres</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <div><strong>Système IoT</strong><small>Centre de supervision</small></div>
+      </div>
+      <div class="sidebar-footer">SMART GREENHOUSE · GROUP 1<br>Version dashboard 2.0</div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button mobile-menu" id="sidebarToggle" aria-label="Ouvrir le menu">☰</button>
+        <div><div class="eyebrow">GREENHOUSE MANAGEMENT</div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Vue d'ensemble de votre serre</p></div>
+      </div>
+      <div class="topbar-right">
+        <div class="top-status"><span class="status-dot" id="mqttDot"></span><span id="connection">Connexion MQTT...</span></div>
+        <div class="user-chip"><span class="avatar">G1</span><span><strong>Group 1</strong><small>Administrator</small></span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="app-page" data-page="dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow">LIVE OVERVIEW</div><h2>Bienvenue dans votre serre <span>🌱</span></h2><p>Voici l'état actuel de votre environnement et de vos équipements.</p></div>
+          <div class="live-pill"><span class="pulse-dot"></span> SURVEILLANCE EN DIRECT</div>
+        </div>
+
+        <div class="connection-strip">
+          <div class="connection-item"><span class="connection-symbol">◉</span><div><small>Broker MQTT</small><strong id="connectionMirror">En attente...</strong></div></div>
+          <div class="connection-divider"></div>
+          <div class="connection-item"><span class="connection-symbol">⌁</span><div><small>Microcontrôleur</small><strong id="espStatus">Statut ESP32 inconnu</strong></div></div>
+          <div class="connection-divider"></div>
+          <div class="connection-item"><span class="connection-symbol">◷</span><div><small>Dernière actualisation</small><strong id="lastUpdate">En attente des données des capteurs...</strong></div></div>
+        </div>
+
+        <div class="section-heading"><div><h3>Conditions environnementales</h3><p>Valeurs reçues en temps réel depuis les capteurs</p></div><a href="#monitoring" data-nav="monitoring" class="text-link">Voir le monitoring →</a></div>
+        <div class="metric-grid">
+          <article class="metric-card metric-temp"><div class="metric-top"><span>Température</span><span class="metric-icon">🌡</span></div><div class="metric-value" id="temperature">-- °C</div><div class="metric-foot"><span class="metric-indicator"></span> Capteur DHT22</div></article>
+          <article class="metric-card metric-humidity"><div class="metric-top"><span>Humidité de l'air</span><span class="metric-icon">💧</span></div><div class="metric-value" id="humidity">-- %</div><div class="metric-foot"><span class="metric-indicator"></span> Capteur DHT22</div></article>
+          <article class="metric-card metric-soil"><div class="metric-top"><span>Humidité du sol</span><span class="metric-icon">🌱</span></div><div class="metric-value" id="soil">-- %</div><div class="metric-foot"><span class="metric-indicator"></span> Sonde de sol</div></article>
+          <article class="metric-card metric-light"><div class="metric-top"><span>Luminosité</span><span class="metric-icon">☀</span></div><div class="metric-value compact" id="lux">--</div><div class="metric-foot"><span class="metric-indicator"></span> État lumineux</div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h3>État des équipements</h3><p>Retour d'état confirmé par l'ESP32</p></div><span class="soft-tag">ACTUATORS</span></div>
+            <div class="actuator-overview">
+              <div class="actuator-tile"><span class="actuator-icon">◉</span><div><small>Pompe à eau</small><strong id="pump">--</strong></div></div>
+              <div class="actuator-tile"><span class="actuator-icon">⌁</span><div><small>Fenêtre / ventilation</small><strong id="vent">-- %</strong></div></div>
+              <div class="actuator-tile"><span class="actuator-icon">⚙</span><div><small>Mode de fonctionnement</small><strong id="mode">--</strong></div></div>
+            </div>
+            <a href="#control" data-nav="control" class="panel-link">Accéder au contrôle <span>→</span></a>
+          </article>
+          <article class="panel alarm-overview">
+            <div class="panel-heading"><div><h3>État des alertes</h3><p>État actuel des anomalies détectées</p></div><span class="soft-tag">SAFETY</span></div>
+            <p id="alarmStatusOverview" class="alarm-status">🟢 Aucune anomalie détectée</p>
+            <div class="alarm-list">
+              <article class="alarm-item" id="temperatureAlarmOverview"><span>🌡️ Température</span><strong>Normal</strong></article>
+              <article class="alarm-item" id="dhtAlarmOverview"><span>📡 Capteur DHT22</span><strong>Normal</strong></article>
+              <article class="alarm-item" id="soilAlarmOverview"><span>🌱 Irrigation</span><strong>Normal</strong></article>
+            </div>
+            <a href="#alerts" data-nav="alerts" class="panel-link">Consulter les alertes <span>→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- MONITORING -->
+      <section class="app-page" data-page="monitoring" hidden>
+        <div class="page-intro"><div><h2>Monitoring en temps réel</h2><p>Suivez l'évolution des paramètres de votre serre au fil des mesures.</p></div><span class="live-pill"><span class="pulse-dot"></span> LIVE DATA</span></div>
+        <div class="metric-grid">
+          <article class="metric-card metric-temp"><div class="metric-top"><span>Température</span><span class="metric-icon">🌡</span></div><div class="metric-value" id="temperatureMonitor">-- °C</div><div class="metric-foot">DHT22</div></article>
+          <article class="metric-card metric-humidity"><div class="metric-top"><span>Humidité de l'air</span><span class="metric-icon">💧</span></div><div class="metric-value" id="humidityMonitor">-- %</div><div class="metric-foot">DHT22</div></article>
+          <article class="metric-card metric-soil"><div class="metric-top"><span>Humidité du sol</span><span class="metric-icon">🌱</span></div><div class="metric-value" id="soilMonitor">-- %</div><div class="metric-foot">Sonde de sol</div></article>
+          <article class="metric-card metric-light"><div class="metric-top"><span>Luminosité</span><span class="metric-icon">☀</span></div><div class="metric-value compact" id="luxMonitor">--</div><div class="metric-foot">Capteur de lumière</div></article>
+        </div>
+        <div class="section-heading"><div><h3>Évolution des mesures</h3><p>Les graphiques affichent les 100 dernières mesures reçues.</p></div><span id="chartCount" class="soft-tag">0 / 100 mesures</span></div>
+        <div class="chart-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>🌡️ Température</h3><p>Évolution en °C</p></div></div><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>💧 Humidité de l'air</h3><p>Évolution en %</p></div></div><div class="chart-wrap"><canvas id="humidityChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>🌱 Humidité du sol</h3><p>Évolution en %</p></div></div><div class="chart-wrap"><canvas id="soilChart"></canvas></div></article>
+        </div>
+        <p class="last-update-note" id="monitorLastUpdate">En attente des données des capteurs...</p>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="app-page" data-page="history" hidden>
+        <div class="page-intro"><div><h2>Historique des mesures</h2><p>Consultez les données sauvegardées dans Firebase et analysez les tendances.</p></div><span class="soft-tag">FIREBASE DATABASE</span></div>
+        <article class="panel history-panel">
+          <div class="panel-heading"><div><h3>Filtres de recherche</h3><p>Sélectionnez une période et une date de référence.</p></div></div>
+          <div class="history-controls">
+            <div><label for="historyPeriod">Période</label><select id="historyPeriod"><option value="day">Une journée</option><option value="week">Une semaine (7 jours)</option></select></div>
+            <div><label for="historyDate">Date de référence</label><input type="date" id="historyDate"></div>
+            <button type="button" id="loadHistory" class="primary-button">Afficher l'historique</button>
+          </div>
+          <p id="historyMessage" class="inline-message">Sélectionnez une période pour charger les données Firebase.</p>
+        </article>
+        <div class="section-heading"><div><h3>Indicateurs moyens</h3><p>Calculés à partir des mesures de la période sélectionnée.</p></div></div>
+        <div class="history-summary">
+          <article><span>Température moyenne</span><strong id="historyAvgTemp">-- °C</strong></article>
+          <article><span>Humidité moyenne</span><strong id="historyAvgHum">-- %</strong></article>
+          <article><span>Sol moyen</span><strong id="historyAvgSoil">-- %</strong></article>
+          <article><span>Luminosité moyenne</span><strong id="historyAvgLux">--</strong></article>
+        </div>
+        <div class="chart-grid history-charts">
+          <article class="panel chart-panel"><div class="panel-heading"><h3>🌡️ Température historique</h3></div><div class="chart-wrap"><canvas id="historyTemperatureChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><h3>💧 Humidité historique</h3></div><div class="chart-wrap"><canvas id="historyHumidityChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><h3>🌱 Humidité du sol historique</h3></div><div class="chart-wrap"><canvas id="historySoilChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><h3>☀️ Luminosité historique</h3></div><div class="chart-wrap"><canvas id="historyLuxChart"></canvas></div></article>
+        </div>
+        <article class="panel table-panel"><div class="panel-heading"><div><h3>Tableau des mesures</h3><p>Résultats détaillés de la recherche</p></div><span id="historyCount" class="soft-tag">0 mesure(s)</span></div>
+          <div class="table-scroll"><table id="historyTable"><thead><tr><th>Date et heure</th><th>Température (°C)</th><th>Humidité (%)</th><th>Sol (%)</th><th>Luminosité (ADC)</th></tr></thead><tbody id="historyTableBody"><tr><td colspan="5">Aucune donnée chargée.</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <!-- CONTROL -->
+      <section class="app-page" data-page="control" hidden>
+        <div class="page-intro"><div><h2>Contrôle de la serre</h2><p>Envoyez des commandes à l'ESP32 et suivez les états réellement confirmés.</p></div><span class="soft-tag">DEVICE CONTROL</span></div>
+        <div class="control-notice"><span>ⓘ</span><p>Les commandes sont envoyées via MQTT. L'état affiché est mis à jour uniquement après confirmation de l'ESP32.</p></div>
+        <div class="control-grid">
+          <article class="panel control-panel"><div class="control-icon pump-icon">◉</div><div class="panel-heading"><div><h3>Pompe à eau</h3><p>Gestion du système d'irrigation</p></div></div><div class="current-state"><span>État actuel</span><strong id="pumpControlState">--</strong></div><div class="button-row"><button type="button" id="pumpOn" class="success-button">Activer la pompe</button><button type="button" id="pumpOff" class="danger-button">Arrêter la pompe</button></div></article>
+          <article class="panel control-panel"><div class="control-icon vent-icon">⌁</div><div class="panel-heading"><div><h3>Fenêtre / ventilation</h3><p>Réglez le pourcentage d'ouverture</p></div></div><div class="current-state"><span>Ouverture actuelle</span><strong id="ventControlState">-- %</strong></div><label for="ventSlider">Niveau souhaité</label><input type="range" id="ventSlider" min="0" max="100" value="0"><div class="range-value"><strong id="ventValue">0</strong><span>%</span></div><button type="button" id="sendVent" class="primary-button full-button">Envoyer la commande</button></article>
+          <article class="panel control-panel mode-panel"><div class="control-icon mode-icon">⚙</div><div class="panel-heading"><div><h3>Mode de fonctionnement</h3><p>Choisissez le mode de pilotage</p></div></div><div class="current-state"><span>Mode actif</span><strong id="modeControlState">--</strong></div><div class="button-row"><button type="button" id="autoMode" class="primary-button">Mode AUTO</button><button type="button" id="manualMode" class="warning-button">Mode MANUAL</button></div></article>
+        </div>
+      </section>
+
+      <!-- ALERTS -->
+      <section class="app-page" data-page="alerts" hidden>
+        <div class="page-intro"><div><h2>Centre des alertes</h2><p>Suivez les anomalies détectées et consultez les événements enregistrés.</p></div><button type="button" id="exportAlarms" class="secondary-button">↓ Exporter en CSV</button></div>
+        <article class="panel">
+          <div class="panel-heading"><div><h3>État des anomalies</h3><p>Surveillance des seuils et des capteurs</p></div></div>
+          <p id="alarmStatus" class="alarm-status">🟢 Aucune anomalie détectée</p>
+          <div id="alarmList" class="alarm-list">
+            <article class="alarm-item" id="temperatureAlarm"><span>🌡️ Température</span><strong>Normal</strong></article>
+            <article class="alarm-item" id="dhtAlarm"><span>📡 Capteur DHT22</span><strong>Normal</strong></article>
+            <article class="alarm-item" id="soilAlarm"><span>🌱 Irrigation</span><strong>Normal</strong></article>
+          </div>
+        </article>
+        <article class="panel journal-panel"><div class="panel-heading"><div><h3>Journal des alarmes</h3><p>Historique local des activations et résolutions</p></div><span id="journalCount" class="soft-tag">0 événement enregistré</span></div><div id="alarmJournal" class="journal-list"><p id="emptyJournal">Aucun événement enregistré pour le moment.</p></div></article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="app-page" data-page="settings" hidden>
+        <div class="page-intro"><div><h2>Paramètres</h2><p>Gérez les seuils de fonctionnement et votre accès au dashboard.</p></div></div>
+        <article class="panel settings-panel"><div class="panel-heading"><div><h3>Configuration de la serre</h3><p>Définissez les seuils transmis à l'ESP32.</p></div><span class="soft-tag">MQTT + FIREBASE</span></div>
+          <form id="configForm" class="config-grid">
+            <div class="config-field"><label for="soilLow">Seuil bas d'humidité du sol (%)</label><input type="number" id="soilLow" min="0" max="100" value="30" required></div>
+            <div class="config-field"><label for="soilHigh">Seuil haut d'humidité du sol (%)</label><input type="number" id="soilHigh" min="0" max="100" value="45" required></div>
+            <div class="config-field"><label for="tempMin">Température minimale (°C)</label><input type="number" id="tempMin" min="-40" max="80" step="0.1" value="20" required></div>
+            <div class="config-field"><label for="tempMax">Température maximale (°C)</label><input type="number" id="tempMax" min="-40" max="80" step="0.1" value="30" required></div>
+            <button type="button" id="saveConfig" class="primary-button">Enregistrer la configuration</button>
+            <p id="configMessage" class="inline-message">Configuration initiale</p>
+          </form>
+        </article>
+        <article class="panel auth-panel"><div class="panel-heading"><div><h3>Compte administrateur</h3><p>Connectez-vous pour accéder aux données Firebase protégées.</p></div><span class="soft-tag">FIREBASE AUTH</span></div>
+          <div class="auth-fields"><label for="loginEmail">Adresse e-mail</label><input type="email" id="loginEmail" placeholder="admin@example.com"><label for="loginPassword">Mot de passe</label><input type="password" id="loginPassword" placeholder="Votre mot de passe"></div>
+          <div class="button-row"><button type="button" id="loginBtn" class="primary-button">Se connecter</button><button type="button" id="logoutBtn" class="secondary-button" hidden>Déconnexion</button></div>
+          <p id="authMessage" class="inline-message">Non connecté</p>
+        </article>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 Smart Greenhouse · Group 1</span><span>Built for smarter growing <b>✳</b></span></footer>
+    </main>
+  </div>
+</div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
